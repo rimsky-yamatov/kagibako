@@ -70,3 +70,5 @@ async function seal(data,name,pw,kf){
   const k=await keys(pw,head.slice(4,20),kf);
   const c1=await crypto.subtle.encrypt({name:'AES-GCM',iv:head.slice(20,32),additionalData:head},k.aes,calc(plain,k.calc));
   const c2=noble.xchacha20poly1305(k.xc,head.slice(32),head).encrypt(new Uint8Array(c1));
+  const out=new Uint8Array(56+c2.length); out.set(head); out.set(c2,56); return out;
+}
