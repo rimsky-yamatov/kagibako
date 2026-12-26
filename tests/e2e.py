@@ -30,3 +30,5 @@ def check(page, exe):
         d.value.save_as("enc")
         cli(exe, "d", "enc", "dec", key)
         assert open("dec", "rb").read() == data
+        cli(exe, "e", "data.bin", "cenc", key)
+        page.set_input_files("#file", "cenc")
