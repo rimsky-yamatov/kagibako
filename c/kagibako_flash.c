@@ -86,3 +86,5 @@ int main(int argc,char **argv){
         if(crypto_aead_aes256gcm_decrypt(out,&len,NULL,in+32,n-32,head,32,head+20,key))
             die("復号できません(パスワードか鍵ファイル違い、または破損)");
         size_t nl=len>=2?(size_t)(out[0]|out[1]<<8):0;
+        if(len<2||nl+2>len) die("形式が不正です");
+        body=out+2+nl; bodylen=(size_t)len-2-nl;
