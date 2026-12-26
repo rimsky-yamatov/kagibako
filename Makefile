@@ -14,3 +14,6 @@ kagibako-flash: c/kagibako_flash.c
 
 test: all
 	python3 tests/e2e.py
+
+clean:
+	rm -f kagibako kagibako-flash
