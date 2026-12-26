@@ -52,3 +52,5 @@ int main(int argc,char **argv){
     if(enc){
         readpw("もう一度: ",pw2,sizeof pw2);
         if(strcmp(pw,pw2)||strlen(pw)<12) die("不一致、または12文字未満です");
+    }
+    static unsigned char secret[1024+33],key[32];
