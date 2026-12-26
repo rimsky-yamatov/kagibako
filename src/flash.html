@@ -61,3 +61,5 @@ async function open_(buf,pw,kf){
   const head=buf.slice(0,32), k=await key(pw,head.slice(4,20),kf); let p;
   try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:head.slice(20),additionalData:head},k,buf.subarray(32)))}
   catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
+  const n=p[0]|p[1]<<8;
+  return {name:td.decode(p.subarray(2,2+n)),data:p.subarray(2+n)};
