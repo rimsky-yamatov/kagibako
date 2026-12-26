@@ -40,3 +40,5 @@ int main(int argc,char **argv){
     int enc=argv[1][0]=='e';
     if(sodium_init()<0||!crypto_aead_aes256gcm_is_available()) die("AES-256-GCM が使えません");
     FILE *f=fopen(argv[2],"rb"); if(!f) die("入力を開けません");
+    size_t cap=65536,n=0,r; unsigned char *in=malloc(cap);
+    while(in&&(r=fread(in+n,1,cap-n,f))>0){
