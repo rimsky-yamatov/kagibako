@@ -74,3 +74,6 @@ async function seal(data,name,pw,kf){
 }
 async function open_(buf,pw,kf){
   if(buf.length<152||MAGIC.some((b,i)=>buf[i]!==b)) throw Error('鍵箱2の暗号データではありません。');
+  const head=buf.slice(0,56), k=await keys(pw,head.slice(4,20),kf); let p;
+  try{
+    const c1=noble.xchacha20poly1305(k.xc,head.slice(32),head).decrypt(buf.slice(56));
