@@ -20,3 +20,5 @@ flash は速い代わりに総当たりへの耐性が下がります。長い�
 
 C版(libsodium と AES 対応CPUが必要):
 
+    make
+    ./kagibako e 入力 出力 [鍵ファイル]
