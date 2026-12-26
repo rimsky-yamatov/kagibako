@@ -25,3 +25,5 @@ static void readpw(const char *q,char *p,size_t cap){
         if(c=='\b'){ if(n) n--; }
         else if(c>126||c<32) die("Windows版のパスワードは半角英数記号のみです");
         else if(n+1<cap) p[n++]=(char)c;
+    }
+#else
