@@ -67,3 +67,5 @@ int main(int argc,char **argv){
     if(enc){ memcpy(head,"KGF1",4); randombytes_buf(head+4,28); }
     else { if(n<50||memcmp(in,"KGF1",4)) die("鍵箱 flash の暗号データではありません"); memcpy(head,in,32); }
     if(crypto_pwhash(key,32,(char*)secret,pl+33,head+4,3,64UL*1024*1024,crypto_pwhash_ALG_ARGON2ID13))
+        die("鍵導出に失敗(メモリ不足)");
+    sodium_memzero(pw,sizeof pw); sodium_memzero(pw2,sizeof pw2); sodium_memzero(secret,sizeof secret);
