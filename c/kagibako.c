@@ -70,3 +70,5 @@ int main(int argc,char **argv){
         unsigned v=0; int bits=0; size_t k=0;
         for(size_t i=0;i<m;i++){
             int x=in[i],d=-1;
+            if(x>='0'&&x<='9') d=x-'0';
+            else if((x|32)>='a'&&(x|32)<='f') d=(x|32)-'a'+10;
