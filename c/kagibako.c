@@ -36,3 +36,5 @@ static void readpw(const char *q,char *p,size_t cap){
 }
 
 /* 第1層: 鍵付きの加算とビット回転 */
+static void calc(unsigned char *u,size_t n,const unsigned char *key,int dec){
+    static const unsigned char nonce[12];
