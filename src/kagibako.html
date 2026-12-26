@@ -66,3 +66,5 @@ async function seal(data,name,pw,kf){
   const n=te.encode(name), used=6+n.length+data.length;
   const plain=new Uint8Array(Math.ceil(used/64)*64), v=new DataView(plain.buffer);
   v.setUint16(0,n.length,true); plain.set(n,2); v.setUint32(2+n.length,data.length,true); plain.set(data,6+n.length);
+  const head=new Uint8Array(56); head.set(MAGIC); crypto.getRandomValues(head.subarray(4));
+  const k=await keys(pw,head.slice(4,20),kf);
