@@ -64,3 +64,5 @@ int main(int argc,char **argv){
         size_t m=0;
         for(size_t i=0;i<n;i++){
             unsigned char x=in[i];
+            if(!(x==' '||x=='\n'||x=='\r'||x=='\t'||x==0xef||x==0xbb||x==0xbf)) in[m++]=x;
+        }
