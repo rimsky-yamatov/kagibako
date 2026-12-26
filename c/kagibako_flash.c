@@ -44,3 +44,5 @@ int main(int argc,char **argv){
     while(in&&(r=fread(in+n,1,cap-n,f))>0){
         n+=r; if(n>MAX+80000) die("大きすぎます");
         if(n==cap) in=realloc(in,cap*=2);
+    }
+    if(!in||ferror(f)) die("読み込み失敗"); fclose(f);
