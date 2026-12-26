@@ -90,3 +90,5 @@ int main(int argc,char **argv){
         body=out+2+nl; bodylen=(size_t)len-2-nl;
     }
     sodium_memzero(key,sizeof key);
+    FILE *o=fopen(argv[3],"wbx"); if(!o) die("出力を作れません(既に存在?)");
+    fwrite(body,1,bodylen,o);
