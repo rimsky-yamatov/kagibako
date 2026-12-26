@@ -15,3 +15,5 @@
 #define MAX (20UL*1024*1024)
 
 static void die(const char *m){ fprintf(stderr,"%s\n",m); exit(1); }
+
+static void readpw(const char *q,char *p,size_t cap){
