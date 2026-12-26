@@ -132,3 +132,5 @@ function on(id,fn){$(id).onclick=async()=>{
   const bs=document.querySelectorAll('button'); bs.forEach(b=>b.disabled=true);
   say('処理中です…'); await new Promise(r=>setTimeout(r,30));
   try{say(await fn())}catch(e){say(e.message||'処理に失敗しました。',true)}
+  bs.forEach(b=>b.disabled=false);
+}}
