@@ -12,3 +12,5 @@
 #include <termios.h>
 #include <unistd.h>
 #endif
+#define MAX (500UL*1024*1024)
+
