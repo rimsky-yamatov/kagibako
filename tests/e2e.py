@@ -23,3 +23,5 @@ def check(page, exe):
     page.fill("#in", "日本語😀\nabc"); run("enc")
     page.fill("#in", page.input_value("#out")); run("dec")
     assert page.input_value("#out") == "日本語😀\nabc"
+    for key in [[], ["key.bin"]]:
+        page.set_input_files("#kf", key)
