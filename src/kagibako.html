@@ -55,3 +55,5 @@ async function keys(pw,salt,kf){
 function calc(u,key,dec){
   const ks=noble.chacha20(key,new Uint8Array(12),new Uint8Array(u.length*2));
   for(let i=0;i<u.length;i++){
+    const a=ks[2*i], r=ks[2*i+1]&7;
+    if(dec) u[i]=((u[i]>>>r|u[i]<<(8-r))&255)-a;
