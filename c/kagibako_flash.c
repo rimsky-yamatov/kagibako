@@ -73,3 +73,6 @@ int main(int argc,char **argv){
     unsigned char *body; size_t bodylen;
     if(enc){
         const char *name=argv[2],*s;
+        for(s=argv[2];*s;s++) if(*s=='/'||*s=='\\') name=s+1;
+        size_t nl=strlen(name); if(nl>65535) die("ファイル名が長すぎます");
+        unsigned char *plain=malloc(n+nl+2); out=malloc(n+nl+2+48);
