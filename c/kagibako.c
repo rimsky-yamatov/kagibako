@@ -111,3 +111,5 @@ int main(int argc,char **argv){
         size_t total=(6+nl+n+63)/64*64;
         unsigned char *plain=calloc(total,1); mid=malloc(total+16); out=malloc(total+88);
         if(!plain||!mid||!out) die("メモリ不足");
+        plain[0]=nl&255; plain[1]=nl>>8; memcpy(plain+2,name,nl);
+        for(int i=0;i<4;i++) plain[2+nl+i]=(n>>(8*i))&255;
