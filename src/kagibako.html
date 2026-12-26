@@ -117,3 +117,5 @@ function fromBits(t){
 function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
 function pass(isEnc){
   const p=$('pw').value;
+  if(!p) throw Error('パスワードを入力してください。');
+  if(isEnc&&p!==$('pw2').value) throw Error('確認用パスワードが一致しません。');
