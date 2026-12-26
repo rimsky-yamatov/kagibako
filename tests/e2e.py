@@ -40,3 +40,6 @@ def check(page, exe):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    for name in ["kagibako", "kagibako-flash"]:
+        check(browser.new_page(accept_downloads=True), name)
+    browser.close()
