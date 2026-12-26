@@ -42,3 +42,5 @@ int main(int argc,char **argv){
     FILE *f=fopen(argv[2],"rb"); if(!f) die("入力を開けません");
     size_t cap=65536,n=0,r; unsigned char *in=malloc(cap);
     while(in&&(r=fread(in+n,1,cap-n,f))>0){
+        n+=r; if(n>MAX+80000) die("大きすぎます");
+        if(n==cap) in=realloc(in,cap*=2);
