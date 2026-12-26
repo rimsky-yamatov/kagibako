@@ -44,3 +44,6 @@ static void calc(unsigned char *u,size_t n,const unsigned char *key,int dec){
         unsigned a=ks[2*i],r=ks[2*i+1]&7,x=u[i];
         if(dec) u[i]=(unsigned char)(((x>>r)|(x<<(8-r)))-a);
         else { x=(x+a)&255; u[i]=(unsigned char)((x<<r)|(x>>(8-r))); }
+    }
+    free(ks);
+}
