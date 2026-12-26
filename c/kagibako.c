@@ -121,3 +121,5 @@ int main(int argc,char **argv){
         body=out; bodylen=(size_t)len+56;
     } else {
         mid=malloc(n); out=malloc(n); if(!mid||!out) die("メモリ不足");
+        if(crypto_aead_xchacha20poly1305_ietf_decrypt(mid,&mlen,NULL,in+56,n-56,head,56,head+32,key+64)||
+           crypto_aead_aes256gcm_decrypt(out,&len,NULL,mid,mlen,head,56,head+20,key+32))
