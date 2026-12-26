@@ -52,3 +52,6 @@ async function key(pw,salt,kf){
 async function seal(data,name,pw,kf){
   const n=te.encode(name), plain=new Uint8Array(2+n.length+data.length);
   plain[0]=n.length&255; plain[1]=n.length>>8; plain.set(n,2); plain.set(data,2+n.length);
+  const head=new Uint8Array(32); head.set(MAGIC); crypto.getRandomValues(head.subarray(4));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:head.slice(20),additionalData:head},await key(pw,head.slice(4,20),kf),plain);
+  const out=new Uint8Array(32+ct.byteLength); out.set(head); out.set(new Uint8Array(ct),32); return out;
