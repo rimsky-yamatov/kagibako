@@ -55,3 +55,5 @@ async function seal(data,name,pw,kf){
   const head=new Uint8Array(32); head.set(MAGIC); crypto.getRandomValues(head.subarray(4));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:head.slice(20),additionalData:head},await key(pw,head.slice(4,20),kf),plain);
   const out=new Uint8Array(32+ct.byteLength); out.set(head); out.set(new Uint8Array(ct),32); return out;
+}
+async function open_(buf,pw,kf){
