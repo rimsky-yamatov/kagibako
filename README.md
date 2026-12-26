@@ -18,3 +18,5 @@ flash は速い代わりに総当たりへの耐性が下がります。長い�
 
 `dist/` の HTML をブラウザで開きます。
 
+C版(libsodium と AES 対応CPUが必要):
+
