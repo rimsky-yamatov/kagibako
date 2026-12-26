@@ -34,3 +34,5 @@ def check(page, exe):
         page.set_input_files("#file", "cenc")
         with page.expect_download() as d: run("fdec")
         d.value.save_as("dec2")
+        assert open("dec2", "rb").read() == data
+    assert not errors, errors
