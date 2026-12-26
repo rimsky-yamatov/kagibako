@@ -2,3 +2,5 @@
  * build: cc -O2 kagibako_flash.c -lsodium -o kagibako-flash
  * 使い方: kagibako-flash e|d 入力 出力 [鍵ファイル]   (パスワードは対話入力、文字はUTF-8/NFC)
  * 要 libsodium と AES 対応CPU。出力先が既にある場合は上書きしない。 */
+#include <sodium.h>
+#include <stdio.h>
