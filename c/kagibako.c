@@ -117,3 +117,5 @@ int main(int argc,char **argv){
         calc(plain,total,key,0);
         crypto_aead_aes256gcm_encrypt(mid,&mlen,plain,total,head,56,NULL,head+20,key+32);
         memcpy(out,head,56);
+        crypto_aead_xchacha20poly1305_ietf_encrypt(out+56,&len,mid,mlen,head,56,NULL,head+32,key+64);
+        body=out; bodylen=(size_t)len+56;
