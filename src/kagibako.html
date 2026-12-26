@@ -62,3 +62,5 @@ function calc(u,key,dec){
   return u;
 }
 // 形式: "KGB2" | salt16 | nonce12 | nonce24 | XChaCha(AES-GCM(計算(名前長2|名前|本体長4|本体|余白)))
+async function seal(data,name,pw,kf){
+  const n=te.encode(name), used=6+n.length+data.length;
