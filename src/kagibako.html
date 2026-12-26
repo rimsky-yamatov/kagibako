@@ -59,3 +59,6 @@ function calc(u,key,dec){
     if(dec) u[i]=((u[i]>>>r|u[i]<<(8-r))&255)-a;
     else{const x=(u[i]+a)&255; u[i]=x<<r|x>>>(8-r)}
   }
+  return u;
+}
+// 形式: "KGB2" | salt16 | nonce12 | nonce24 | XChaCha(AES-GCM(計算(名前長2|名前|本体長4|本体|余白)))
