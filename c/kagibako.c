@@ -138,3 +138,6 @@ int main(int argc,char **argv){
             fprintf(o,"%02X",body[i]);
         }
     } else fwrite(body,1,bodylen,o);
+    if(ferror(o)|fclose(o)) die("書き込み失敗");
+    return 0;
+}
