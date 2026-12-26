@@ -72,3 +72,5 @@ async function seal(data,name,pw,kf){
   const c2=noble.xchacha20poly1305(k.xc,head.slice(32),head).encrypt(new Uint8Array(c1));
   const out=new Uint8Array(56+c2.length); out.set(head); out.set(c2,56); return out;
 }
+async function open_(buf,pw,kf){
+  if(buf.length<152||MAGIC.some((b,i)=>buf[i]!==b)) throw Error('鍵箱2の暗号データではありません。');
