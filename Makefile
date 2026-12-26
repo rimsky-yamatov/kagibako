@@ -6,3 +6,5 @@ all: html kagibako kagibako-flash
 html:
 	python3 build.py
 
+kagibako: c/kagibako.c
+	$(CC) $(CFLAGS) $< -lsodium -o $@
