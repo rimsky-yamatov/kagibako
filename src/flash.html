@@ -84,3 +84,5 @@ function save(u,name){
 }
 function file(max){const f=$('file').files[0]; if(!f)throw Error('ファイルを選んでください。'); if(f.size>max)throw Error('ファイルが大きすぎます。'); return f}
 async function kf(){const f=$('kf').files[0]; return f?new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())):null}
+function on(id,fn){$(id).onclick=async()=>{
+  const bs=document.querySelectorAll('button'); bs.forEach(b=>b.disabled=true);
