@@ -8,3 +8,5 @@ open("data.bin", "wb").write(data)
 open("key.bin", "wb").write(os.urandom(999))
 
 def cli(exe, mode, src, dst, key):
+    if os.path.exists(dst): os.remove(dst)
+    subprocess.run([os.path.join(ROOT, exe), mode, src, dst, *key], check=True, capture_output=True,
