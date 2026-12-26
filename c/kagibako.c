@@ -40,3 +40,5 @@ static void calc(unsigned char *u,size_t n,const unsigned char *key,int dec){
     static const unsigned char nonce[12];
     unsigned char *ks=malloc(n*2); if(!ks) die("メモリ不足");
     crypto_stream_chacha20_ietf(ks,n*2,nonce,key);
+    for(size_t i=0;i<n;i++){
+        unsigned a=ks[2*i],r=ks[2*i+1]&7,x=u[i];
