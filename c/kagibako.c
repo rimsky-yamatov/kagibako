@@ -10,3 +10,5 @@
 #include <conio.h>
 #else
 #include <termios.h>
+#include <unistd.h>
+#endif
