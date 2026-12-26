@@ -94,3 +94,5 @@ function bitsToHex(t){
   const out=new Uint8Array((t.length+1)/9*2); let v=0,c=0,n=0;
   for(let i=0;i<t.length;i++){ if(t[i]===32)continue; v=v<<1|(t[i]-48); if(++c===4){out[n++]=HEX[v];v=0;c=0} }
   return out;
+}
+const isSpace=x=>x===32||x===10||x===13||x===9||x===0xef||x===0xbb||x===0xbf;
