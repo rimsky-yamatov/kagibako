@@ -100,3 +100,5 @@ function decodeText(t){
   const s=t.filter(x=>!isSpace(x));
   if(td.decode(s.subarray(0,8)).toUpperCase()!=='4B474232') return fromBits(s); // 前の版の0と1
   if(s.length%2) throw Error('文字が欠けています。コピー漏れがないか確認してください。');
+  const o=new Uint8Array(s.length/2), d=x=>x>=48&&x<=57?x-48:(x|32)>=97&&(x|32)<=102?(x|32)-87:-1;
+  for(let i=0;i<o.length;i++){const a=d(s[2*i]),b=d(s[2*i+1]); if(a<0||b<0)throw Error('暗号文に16進数以外の文字があります。'); o[i]=a<<4|b}
