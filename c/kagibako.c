@@ -96,3 +96,5 @@ int main(int argc,char **argv){
         if(ferror(kf)) die("鍵ファイル読み込み失敗"); fclose(kf);
         crypto_hash_sha256_final(&st,secret+pl+1);
     }
+    unsigned char head[56],*out,*mid; unsigned long long len,mlen;
+    if(enc){ memcpy(head,"KGB2",4); randombytes_buf(head+4,52); }
