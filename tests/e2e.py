@@ -36,3 +36,5 @@ def check(page, exe):
         d.value.save_as("dec2")
         assert open("dec2", "rb").read() == data
     assert not errors, errors
+    print(exe, "OK")
+
