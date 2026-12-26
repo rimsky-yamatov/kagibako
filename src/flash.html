@@ -101,3 +101,5 @@ $('copy').onclick=async()=>{
   o.focus(); o.select(); o.setSelectionRange(0,v.length);
   let ok=false; try{ok=document.execCommand('copy')}catch(e){}
   say(ok?'コピーしました。':'自動でコピーできない環境です。結果を全選択した状態にしたので、長押しか Ctrl+C でコピーしてください。',!ok);
+};
+$('show').onchange=e=>$('pw').type=$('pw2').type=e.target.checked?'text':'password';
