@@ -42,3 +42,5 @@ static void calc(unsigned char *u,size_t n,const unsigned char *key,int dec){
     crypto_stream_chacha20_ietf(ks,n*2,nonce,key);
     for(size_t i=0;i<n;i++){
         unsigned a=ks[2*i],r=ks[2*i+1]&7,x=u[i];
+        if(dec) u[i]=(unsigned char)(((x>>r)|(x<<(8-r)))-a);
+        else { x=(x+a)&255; u[i]=(unsigned char)((x<<r)|(x>>(8-r))); }
