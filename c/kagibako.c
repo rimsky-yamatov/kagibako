@@ -113,3 +113,5 @@ int main(int argc,char **argv){
         if(!plain||!mid||!out) die("メモリ不足");
         plain[0]=nl&255; plain[1]=nl>>8; memcpy(plain+2,name,nl);
         for(int i=0;i<4;i++) plain[2+nl+i]=(n>>(8*i))&255;
+        memcpy(plain+6+nl,in,n);
+        calc(plain,total,key,0);
