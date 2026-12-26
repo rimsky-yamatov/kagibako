@@ -10,3 +10,6 @@ open("key.bin", "wb").write(os.urandom(999))
 def cli(exe, mode, src, dst, key):
     if os.path.exists(dst): os.remove(dst)
     subprocess.run([os.path.join(ROOT, exe), mode, src, dst, *key], check=True, capture_output=True,
+                   input=(PW + "\n") * (2 if mode == "e" else 1), text=True)
+
+def check(page, exe):
