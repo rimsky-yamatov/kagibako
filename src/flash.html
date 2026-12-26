@@ -46,3 +46,5 @@ const MAGIC=te.encode('KGF1'), MAX=500*1024*1024;
 async function key(pw,salt,kf){
   const p=te.encode(pw.normalize('NFC')), s=new Uint8Array(p.length+33); s.set(p); if(kf)s.set(kf,p.length+1);
   const k=await hashwasm.argon2id({password:s,salt,parallelism:1,iterations:3,memorySize:65536,hashLength:32,outputType:'binary'});
+  return crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+}
