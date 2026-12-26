@@ -4,3 +4,5 @@ import os
 def read(p): return open(p, encoding="utf-8").read()
 os.makedirs("dist", exist_ok=True)
 for src, out in [("kagibako.html", "kagibako.html"), ("flash.html", "kagibako-flash.html")]:
+    page = read("src/" + src)
+    page = page.replace("__LIB__", read("vendor/argon2.umd.min.js"))
