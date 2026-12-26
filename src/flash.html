@@ -27,3 +27,5 @@ small{color:var(--sub)}
 <label><input type="checkbox" id="show"> 表示する</label><button id="gen">強いパスワードを作る</button><br>
 <small>忘れると復元できません。12文字以上。</small><br>鍵ファイル(任意)<input type="file" id="kf"><br><small>指定すると、復号にも同じファイルが必要です。</small></fieldset>
 <fieldset><legend>文章</legend>
+<textarea id="in" placeholder="平文、または16進数の暗号文を貼り付け" aria-label="入力"></textarea>
+<button class="go" id="enc">暗号化する</button><button class="go" id="dec">復号する</button>
