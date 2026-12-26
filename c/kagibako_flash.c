@@ -71,3 +71,5 @@ int main(int argc,char **argv){
     sodium_memzero(pw,sizeof pw); sodium_memzero(pw2,sizeof pw2); sodium_memzero(secret,sizeof secret);
 
     unsigned char *body; size_t bodylen;
+    if(enc){
+        const char *name=argv[2],*s;
