@@ -77,3 +77,5 @@ async function open_(buf,pw,kf){
   const head=buf.slice(0,56), k=await keys(pw,head.slice(4,20),kf); let p;
   try{
     const c1=noble.xchacha20poly1305(k.xc,head.slice(32),head).decrypt(buf.slice(56));
+    p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:head.slice(20,32),additionalData:head},k.aes,c1));
+  }catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
