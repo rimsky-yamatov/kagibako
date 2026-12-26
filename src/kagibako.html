@@ -113,3 +113,5 @@ function fromBits(t){
   }
   if(c) throw Error('0と1の数が8の倍数ではありません。コピー漏れがないか確認してください。');
   return o.subarray(0,n);
+}
+function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
