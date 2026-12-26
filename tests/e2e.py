@@ -38,3 +38,5 @@ def check(page, exe):
     assert not errors, errors
     print(exe, "OK")
 
+with sync_playwright() as p:
+    browser = p.chromium.launch()
