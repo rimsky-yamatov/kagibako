@@ -108,3 +108,6 @@ int main(int argc,char **argv){
         const char *name=argv[2],*s;
         for(s=argv[2];*s;s++) if(*s=='/'||*s=='\\') name=s+1;
         size_t nl=strlen(name); if(nl>65535) die("ファイル名が長すぎます");
+        size_t total=(6+nl+n+63)/64*64;
+        unsigned char *plain=calloc(total,1); mid=malloc(total+16); out=malloc(total+88);
+        if(!plain||!mid||!out) die("メモリ不足");
