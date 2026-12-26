@@ -12,3 +12,6 @@
 #include <termios.h>
 #include <unistd.h>
 #endif
+#define MAX (20UL*1024*1024)
+
+static void die(const char *m){ fprintf(stderr,"%s\n",m); exit(1); }
