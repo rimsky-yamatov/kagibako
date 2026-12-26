@@ -48,3 +48,5 @@ int main(int argc,char **argv){
     if(!in||ferror(f)) die("読み込み失敗"); fclose(f);
     if(enc&&n>MAX) die("大きすぎます(500MBまで)");
     static char pw[1024],pw2[1024];
+    readpw("パスワード: ",pw,sizeof pw);
+    if(enc){
