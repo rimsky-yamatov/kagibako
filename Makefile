@@ -12,3 +12,5 @@ kagibako: c/kagibako.c
 kagibako-flash: c/kagibako_flash.c
 	$(CC) $(CFLAGS) $< -lsodium -o $@
 
+test: all
+	python3 tests/e2e.py
