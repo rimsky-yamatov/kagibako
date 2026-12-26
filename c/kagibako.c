@@ -68,3 +68,5 @@ int main(int argc,char **argv){
         }
         int hex=m>=8&&!memcmp(in,"4B474232",8), step=hex?4:1; /* 1文字あたりのビット数 */
         unsigned v=0; int bits=0; size_t k=0;
+        for(size_t i=0;i<m;i++){
+            int x=in[i],d=-1;
