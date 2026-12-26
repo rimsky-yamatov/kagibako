@@ -47,3 +47,5 @@ static void calc(unsigned char *u,size_t n,const unsigned char *key,int dec){
     }
     free(ks);
 }
+
+int main(int argc,char **argv){
