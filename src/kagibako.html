@@ -96,3 +96,5 @@ function bitsToHex(t){
   return out;
 }
 const isSpace=x=>x===32||x===10||x===13||x===9||x===0xef||x===0xbb||x===0xbf;
+function decodeText(t){
+  const s=t.filter(x=>!isSpace(x));
