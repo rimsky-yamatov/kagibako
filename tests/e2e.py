@@ -15,7 +15,7 @@ def cli(exe, mode, src, dst, key):
 def check(page, exe):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto("file://" + os.path.join(ROOT, "dist", exe + ".html"))
+    page.goto("file://" + os.path.join(ROOT, "docs", exe + ".html"))
     def run(button):
         page.click("#" + button)
         page.wait_for_selector("#enc:enabled", timeout=120000)
