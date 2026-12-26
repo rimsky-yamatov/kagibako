@@ -64,3 +64,5 @@ function calc(u,key,dec){
 // 形式: "KGB2" | salt16 | nonce12 | nonce24 | XChaCha(AES-GCM(計算(名前長2|名前|本体長4|本体|余白)))
 async function seal(data,name,pw,kf){
   const n=te.encode(name), used=6+n.length+data.length;
+  const plain=new Uint8Array(Math.ceil(used/64)*64), v=new DataView(plain.buffer);
+  v.setUint16(0,n.length,true); plain.set(n,2); v.setUint32(2+n.length,data.length,true); plain.set(data,6+n.length);
