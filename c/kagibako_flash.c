@@ -35,3 +35,6 @@ static void readpw(const char *q,char *p,size_t cap){
     p[n]=0; fputc('\n',stderr);
 }
 
+int main(int argc,char **argv){
+    if(argc<4||argc>5||(strcmp(argv[1],"e")&&strcmp(argv[1],"d"))) die("usage: kagibako-flash e|d in out [keyfile]");
+    int enc=argv[1][0]=='e';
