@@ -92,3 +92,6 @@ int main(int argc,char **argv){
     sodium_memzero(key,sizeof key);
     FILE *o=fopen(argv[3],"wbx"); if(!o) die("出力を作れません(既に存在?)");
     fwrite(body,1,bodylen,o);
+    if(ferror(o)|fclose(o)) die("書き込み失敗");
+    return 0;
+}
