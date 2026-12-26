@@ -38,3 +38,5 @@ static void readpw(const char *q,char *p,size_t cap){
 int main(int argc,char **argv){
     if(argc<4||argc>5||(strcmp(argv[1],"e")&&strcmp(argv[1],"d"))) die("usage: kagibako-flash e|d in out [keyfile]");
     int enc=argv[1][0]=='e';
+    if(sodium_init()<0||!crypto_aead_aes256gcm_is_available()) die("AES-256-GCM が使えません");
+    FILE *f=fopen(argv[2],"rb"); if(!f) die("入力を開けません");
