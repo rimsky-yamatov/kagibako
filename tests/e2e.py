@@ -19,3 +19,5 @@ def check(page, exe):
     def run(button):
         page.click("#" + button)
         page.wait_for_selector("#enc:enabled", timeout=120000)
+    page.fill("#pw", PW); page.fill("#pw2", PW)
+    page.fill("#in", "日本語😀\nabc"); run("enc")
