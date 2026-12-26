@@ -123,3 +123,6 @@ int main(int argc,char **argv){
         mid=malloc(n); out=malloc(n); if(!mid||!out) die("メモリ不足");
         if(crypto_aead_xchacha20poly1305_ietf_decrypt(mid,&mlen,NULL,in+56,n-56,head,56,head+32,key+64)||
            crypto_aead_aes256gcm_decrypt(out,&len,NULL,mid,mlen,head,56,head+20,key+32))
+            die("復号できません(パスワードか鍵ファイル違い、または破損)");
+        calc(out,(size_t)len,key,1);
+        size_t nl=len>=6?(size_t)(out[0]|out[1]<<8):0, dl=0;
