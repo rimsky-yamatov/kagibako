@@ -36,3 +36,5 @@ small{color:var(--sub)}
 <button class="go" id="fenc">暗号化して保存</button><button class="go" id="fdec">復号して保存</button><br>
 <small>20MBまで。暗号化すると16進数のテキストファイル(元の約2倍)になります。</small></fieldset>
 <div id="msg" role="status"></div>
+<small>バイト値の鍵付き計算 → AES-256-GCM → XChaCha20-Poly1305 の三層。鍵導出は Argon2id(512MiB、4回)。通信は一切しません。</small>
+</main>
