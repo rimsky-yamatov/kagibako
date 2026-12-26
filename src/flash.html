@@ -50,3 +50,5 @@ async function key(pw,salt,kf){
 }
 // 形式: "KGF1" | salt16 | nonce12 | AES-GCM(名前長2 | 名前 | 本体)
 async function seal(data,name,pw,kf){
+  const n=te.encode(name), plain=new Uint8Array(2+n.length+data.length);
+  plain[0]=n.length&255; plain[1]=n.length>>8; plain.set(n,2); plain.set(data,2+n.length);
