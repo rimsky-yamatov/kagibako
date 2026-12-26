@@ -134,3 +134,5 @@ int main(int argc,char **argv){
     sodium_memzero(key,sizeof key);
     FILE *o=fopen(argv[3],"wbx"); if(!o) die("出力を作れません(既に存在?)");
     if(enc){
+        for(size_t i=0;i<bodylen;i++){
+            fprintf(o,"%02X",body[i]);
