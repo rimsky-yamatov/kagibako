@@ -81,3 +81,5 @@ async function open_(buf,pw,kf){
   }catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
   calc(p,k.calc,true);
   const v=new DataView(p.buffer), n=v.getUint16(0,true), len=v.getUint32(2+n,true);
+  return {name:td.decode(p.subarray(2,2+n)),data:p.subarray(6+n,6+n+len)};
+}
