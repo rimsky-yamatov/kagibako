@@ -79,3 +79,5 @@ int main(int argc,char **argv){
         if(bits) die("文字が欠けています");
         n=k;
     }
+
+    static char pw[1024],pw2[1024];
