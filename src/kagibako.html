@@ -104,3 +104,5 @@ function decodeText(t){
   for(let i=0;i<o.length;i++){const a=d(s[2*i]),b=d(s[2*i+1]); if(a<0||b<0)throw Error('暗号文に16進数以外の文字があります。'); o[i]=a<<4|b}
   return o;
 }
+function fromBits(t){
+  const o=new Uint8Array(t.length>>>3); let v=0,c=0,n=0;
