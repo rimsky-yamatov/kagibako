@@ -134,3 +134,5 @@ function on(id,fn){$(id).onclick=async()=>{
   try{say(await fn())}catch(e){say(e.message||'処理に失敗しました。',true)}
   bs.forEach(b=>b.disabled=false);
 }}
+on('enc',async()=>{$('out').value='';const p=pass(true);const src=te.encode($('in').value); if(src.length>100000)throw Error('文章が長すぎます。ファイルとして暗号化してください。'); $('out').value=td.decode(bitsToHex(toBits(await seal(src,'',p,await kf()))));return '暗号化しました。'});
+on('dec',async()=>{$('out').value='';const r=await open_(decodeText(te.encode($('in').value)),pass(),await kf());$('out').value=td.decode(r.data);return '復号しました。'});
