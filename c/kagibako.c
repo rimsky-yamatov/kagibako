@@ -62,3 +62,5 @@ int main(int argc,char **argv){
     if(enc&&n>MAX) die("大きすぎます(20MBまで)");
     if(!enc&&!(n>=4&&!memcmp(in,"KGB2",4))){ /* 16進数(または前の版の0と1)をバイト列へ戻す */
         size_t m=0;
+        for(size_t i=0;i<n;i++){
+            unsigned char x=in[i];
