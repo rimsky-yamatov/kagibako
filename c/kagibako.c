@@ -19,3 +19,5 @@ static void die(const char *m){ fprintf(stderr,"%s\n",m); exit(1); }
 static void readpw(const char *q,char *p,size_t cap){
     size_t n=0; int c;
     fputs(q,stderr);
+#ifdef _WIN32
+    /* Windows のコンソール入力は ASCII のみ対応 */
