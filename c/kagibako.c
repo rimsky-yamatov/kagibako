@@ -34,3 +34,5 @@ static void readpw(const char *q,char *p,size_t cap){
 #endif
     p[n]=0; fputc('\n',stderr);
 }
+
+/* 第1層: 鍵付きの加算とビット回転 */
