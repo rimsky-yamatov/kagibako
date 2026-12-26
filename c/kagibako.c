@@ -130,3 +130,5 @@ int main(int argc,char **argv){
         for(int i=0;i<4;i++) dl|=(size_t)out[2+nl+i]<<(8*i);
         if(dl>len-6-nl) die("形式が不正です");
         body=out+6+nl; bodylen=dl;
+    }
+    sodium_memzero(key,sizeof key);
