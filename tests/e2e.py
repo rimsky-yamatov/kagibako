@@ -15,3 +15,5 @@ def cli(exe, mode, src, dst, key):
 def check(page, exe):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto("file://" + os.path.join(ROOT, "dist", exe + ".html"))
+    def run(button):
