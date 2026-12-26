@@ -4,3 +4,5 @@ CFLAGS ?= -O2 -Wall -Wno-misleading-indentation
 all: html kagibako kagibako-flash
 
 html:
+	python3 build.py
+
