@@ -61,3 +61,5 @@ int main(int argc,char **argv){
         unsigned char buf[4096];
         while((r=fread(buf,1,sizeof buf,kf))>0) crypto_hash_sha256_update(&st,buf,r);
         if(ferror(kf)) die("鍵ファイル読み込み失敗"); fclose(kf);
+        crypto_hash_sha256_final(&st,secret+pl+1);
+    }
