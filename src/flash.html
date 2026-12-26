@@ -99,3 +99,5 @@ $('copy').onclick=async()=>{
   if(!v) return say('コピーする結果がありません。',true);
   try{await navigator.clipboard.writeText(v); return say('コピーしました。')}catch(e){}
   o.focus(); o.select(); o.setSelectionRange(0,v.length);
+  let ok=false; try{ok=document.execCommand('copy')}catch(e){}
+  say(ok?'コピーしました。':'自動でコピーできない環境です。結果を全選択した状態にしたので、長押しか Ctrl+C でコピーしてください。',!ok);
