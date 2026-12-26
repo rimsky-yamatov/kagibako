@@ -42,3 +42,5 @@ small{color:var(--sub)}
 __LIB__</script>
 <script>
 const $=id=>document.getElementById(id), te=new TextEncoder(), td=new TextDecoder();
+const MAGIC=te.encode('KGF1'), MAX=500*1024*1024;
+async function key(pw,salt,kf){
