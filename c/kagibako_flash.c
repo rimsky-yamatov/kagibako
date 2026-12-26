@@ -80,3 +80,5 @@ int main(int argc,char **argv){
         plain[0]=nl&255; plain[1]=nl>>8; memcpy(plain+2,name,nl); memcpy(plain+2+nl,in,n);
         memcpy(out,head,32);
         crypto_aead_aes256gcm_encrypt(out+32,&len,plain,n+nl+2,head,32,NULL,head+20,key);
+        body=out; bodylen=(size_t)len+32;
+    } else {
