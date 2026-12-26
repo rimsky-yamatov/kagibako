@@ -139,3 +139,5 @@ on('dec',async()=>{$('out').value='';const r=await open_(decodeText(te.encode($(
 on('fenc',async()=>{const p=pass(true),f=file(MAX);save(bitsToHex(toBits(await seal(new Uint8Array(await f.arrayBuffer()),f.name,p,await kf()))),'kagi-'+Date.now()+'.txt');return '暗号化して保存しました。'});
 on('fdec',async()=>{const p=pass(),u=new Uint8Array(await file(200*1024*1024+80000).arrayBuffer()),r=await open_(MAGIC.every((b,i)=>u[i]===b)?u:decodeText(u),p,await kf());save(r.data,r.name.replace(/[\/\\:*?"<>|\x00-\x1f]/g,'_')||'decrypted.bin');return '復号して保存しました。'});
 $('copy').onclick=async()=>{
+  const o=$('out'), v=o.value;
+  if(!v) return say('コピーする結果がありません。',true);
