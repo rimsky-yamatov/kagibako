@@ -16,7 +16,17 @@ flash は速い代わりに総当たりへの耐性が下がります。長い�
 
 ## 使い方
 
-`dist/` の HTML をブラウザで開きます。
+`docs/` の `index.html` をブラウザで開きます。
+
+### GitHub Pages で公開する
+
+1. `main` ブランチを push する
+2. リポジトリの Settings → Pages を開く
+3. Source を「Deploy from a branch」、Branch を `main` と `/docs` にして Save
+
+公開先: https://rimsky-yamatov.github.io/kagibako/
+
+`src/` を変更したら `make html` を実行し、`docs/` もコミットしてください。
 
 C版(libsodium と AES 対応CPUが必要):
 
