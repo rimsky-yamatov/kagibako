@@ -57,3 +57,5 @@ async function seal(data,name,pw,kf){
   const out=new Uint8Array(32+ct.byteLength); out.set(head); out.set(new Uint8Array(ct),32); return out;
 }
 async function open_(buf,pw,kf){
+  if(buf.length<50||MAGIC.some((b,i)=>buf[i]!==b)) throw Error('鍵箱 flash の暗号データではありません。');
+  const head=buf.slice(0,32), k=await key(pw,head.slice(4,20),kf); let p;
