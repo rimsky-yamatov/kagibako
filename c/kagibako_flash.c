@@ -65,3 +65,5 @@ int main(int argc,char **argv){
     }
     unsigned char head[32],*out; unsigned long long len;
     if(enc){ memcpy(head,"KGF1",4); randombytes_buf(head+4,28); }
+    else { if(n<50||memcmp(in,"KGF1",4)) die("鍵箱 flash の暗号データではありません"); memcpy(head,in,32); }
+    if(crypto_pwhash(key,32,(char*)secret,pl+33,head+4,3,64UL*1024*1024,crypto_pwhash_ALG_ARGON2ID13))
