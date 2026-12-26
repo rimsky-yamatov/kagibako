@@ -111,3 +111,5 @@ function fromBits(t){
     if(x===48||x===49){v=v<<1|(x-48); if(++c===8){o[n++]=v;v=0;c=0}}
     else if(!(x===32||x===10||x===13||x===9||x===0xef||x===0xbb||x===0xbf)) throw Error('暗号文の形式が正しくありません。全体を貼り付けたか確認してください。');
   }
+  if(c) throw Error('0と1の数が8の倍数ではありません。コピー漏れがないか確認してください。');
+  return o.subarray(0,n);
