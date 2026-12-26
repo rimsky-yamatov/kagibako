@@ -83,3 +83,5 @@ int main(int argc,char **argv){
     static char pw[1024],pw2[1024];
     readpw("パスワード: ",pw,sizeof pw);
     if(enc){
+        readpw("もう一度: ",pw2,sizeof pw2);
+        if(strcmp(pw,pw2)||strlen(pw)<12) die("不一致、または12文字未満です");
