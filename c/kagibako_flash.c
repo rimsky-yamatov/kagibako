@@ -27,3 +27,5 @@ static void readpw(const char *q,char *p,size_t cap){
         else if(n+1<cap) p[n++]=(char)c;
     }
 #else
+    struct termios old,t; int tty=!tcgetattr(0,&old);
+    if(tty){ t=old; t.c_lflag&=~ECHO; tcsetattr(0,TCSAFLUSH,&t); }
