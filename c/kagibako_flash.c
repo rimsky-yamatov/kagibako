@@ -88,3 +88,5 @@ int main(int argc,char **argv){
         size_t nl=len>=2?(size_t)(out[0]|out[1]<<8):0;
         if(len<2||nl+2>len) die("形式が不正です");
         body=out+2+nl; bodylen=(size_t)len-2-nl;
+    }
+    sodium_memzero(key,sizeof key);
