@@ -76,3 +76,6 @@ int main(int argc,char **argv){
             v=(v<<step)|d; bits+=step;
             if(bits==8){ in[k++]=(unsigned char)v; v=0; bits=0; }
         }
+        if(bits) die("文字が欠けています");
+        n=k;
+    }
