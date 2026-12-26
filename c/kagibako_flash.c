@@ -57,3 +57,5 @@ int main(int argc,char **argv){
     size_t pl=strlen(pw); memcpy(secret,pw,pl);
     if(argc==5){
         FILE *kf=fopen(argv[4],"rb"); if(!kf) die("鍵ファイルを開けません");
+        crypto_hash_sha256_state st; crypto_hash_sha256_init(&st);
+        unsigned char buf[4096];
