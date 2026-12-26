@@ -147,3 +147,5 @@ $('copy').onclick=async()=>{
   say(ok?'コピーしました。':'自動でコピーできない環境です。結果を全選択した状態にしたので、長押しか Ctrl+C でコピーしてください。',!ok);
 };
 $('show').onchange=e=>$('pw').type=$('pw2').type=e.target.checked?'text':'password';
+$('gen').onclick=()=>{
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', lim=256-256%A.length; let s='';
