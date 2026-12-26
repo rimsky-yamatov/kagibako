@@ -4,3 +4,5 @@
  * 要 libsodium と AES 対応CPU。出力先が既にある場合は上書きしない。 */
 #include <sodium.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
