@@ -6,3 +6,5 @@ os.chdir(tempfile.mkdtemp())
 data = os.urandom(70000)
 open("data.bin", "wb").write(data)
 open("key.bin", "wb").write(os.urandom(999))
+
+def cli(exe, mode, src, dst, key):
