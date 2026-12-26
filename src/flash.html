@@ -76,3 +76,5 @@ function pass(isEnc){
   if(!p) throw Error('パスワードを入力してください。');
   if(isEnc&&p!==$('pw2').value) throw Error('確認用パスワードが一致しません。');
   if(isEnc&&[...p].length<12) throw Error('パスワードは12文字以上にしてください。');
+  return p;
+}
