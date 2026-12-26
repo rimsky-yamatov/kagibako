@@ -82,3 +82,5 @@ int main(int argc,char **argv){
         crypto_aead_aes256gcm_encrypt(out+32,&len,plain,n+nl+2,head,32,NULL,head+20,key);
         body=out; bodylen=(size_t)len+32;
     } else {
+        out=malloc(n); if(!out) die("メモリ不足");
+        if(crypto_aead_aes256gcm_decrypt(out,&len,NULL,in+32,n-32,head,32,head+20,key))
