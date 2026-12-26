@@ -17,3 +17,5 @@ def check(page, exe):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto("file://" + os.path.join(ROOT, "dist", exe + ".html"))
     def run(button):
+        page.click("#" + button)
+        page.wait_for_selector("#enc:enabled", timeout=120000)
