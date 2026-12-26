@@ -6,3 +6,5 @@ os.makedirs("dist", exist_ok=True)
 for src, out in [("kagibako.html", "kagibako.html"), ("flash.html", "kagibako-flash.html")]:
     page = read("src/" + src)
     page = page.replace("__LIB__", read("vendor/argon2.umd.min.js"))
+    page = page.replace("__NOBLE__", read("vendor/noble-chacha.js"))
+    open("dist/" + out, "w", encoding="utf-8").write(page)
