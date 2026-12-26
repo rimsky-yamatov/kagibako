@@ -98,3 +98,5 @@ int main(int argc,char **argv){
     }
     unsigned char head[56],*out,*mid; unsigned long long len,mlen;
     if(enc){ memcpy(head,"KGB2",4); randombytes_buf(head+4,52); }
+    else { if(n<152||memcmp(in,"KGB2",4)) die("鍵箱2の暗号データではありません"); memcpy(head,in,56); }
+    if(crypto_pwhash(key,96,(char*)secret,pl+33,head+4,4,512UL*1024*1024,crypto_pwhash_ALG_ARGON2ID13))
