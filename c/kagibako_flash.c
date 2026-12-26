@@ -31,3 +31,5 @@ static void readpw(const char *q,char *p,size_t cap){
     if(tty){ t=old; t.c_lflag&=~ECHO; tcsetattr(0,TCSAFLUSH,&t); }
     while((c=getchar())!=EOF&&c!='\n') if(n+1<cap) p[n++]=(char)c;
     if(tty) tcsetattr(0,TCSAFLUSH,&old);
+#endif
+    p[n]=0; fputc('\n',stderr);
