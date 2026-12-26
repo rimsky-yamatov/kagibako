@@ -46,3 +46,5 @@ int main(int argc,char **argv){
         if(n==cap) in=realloc(in,cap*=2);
     }
     if(!in||ferror(f)) die("読み込み失敗"); fclose(f);
+    if(enc&&n>MAX) die("大きすぎます(500MBまで)");
+    static char pw[1024],pw2[1024];
