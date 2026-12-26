@@ -59,3 +59,5 @@ async function seal(data,name,pw,kf){
 async function open_(buf,pw,kf){
   if(buf.length<50||MAGIC.some((b,i)=>buf[i]!==b)) throw Error('鍵箱 flash の暗号データではありません。');
   const head=buf.slice(0,32), k=await key(pw,head.slice(4,20),kf); let p;
+  try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:head.slice(20),additionalData:head},k,buf.subarray(32)))}
+  catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
