@@ -10,3 +10,6 @@
 - 順序: 計算層 → AES-256-GCM → XChaCha20-Poly1305(先頭56バイトをAAD)
 - テキスト表現: 0と1にしてから4桁ずつ16進数
 
+## flash (KGF1)
+
+`"KGF1" | salt 16 | nonce 12 | AES-256-GCM(名前長 2 | 名前 | 本体)`
