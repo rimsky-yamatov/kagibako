@@ -79,3 +79,5 @@ async function open_(buf,pw,kf){
     const c1=noble.xchacha20poly1305(k.xc,head.slice(32),head).decrypt(buf.slice(56));
     p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:head.slice(20,32),additionalData:head},k.aes,c1));
   }catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
+  calc(p,k.calc,true);
+  const v=new DataView(p.buffer), n=v.getUint16(0,true), len=v.getUint32(2+n,true);
