@@ -69,3 +69,5 @@ int main(int argc,char **argv){
     if(crypto_pwhash(key,32,(char*)secret,pl+33,head+4,3,64UL*1024*1024,crypto_pwhash_ALG_ARGON2ID13))
         die("鍵導出に失敗(メモリ不足)");
     sodium_memzero(pw,sizeof pw); sodium_memzero(pw2,sizeof pw2); sodium_memzero(secret,sizeof secret);
+
+    unsigned char *body; size_t bodylen;
