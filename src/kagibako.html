@@ -51,3 +51,5 @@ async function keys(pw,salt,kf){
   const aes=await crypto.subtle.importKey('raw',k.slice(32,64),'AES-GCM',false,['encrypt','decrypt']);
   return {calc:k.slice(0,32),aes,xc:k.slice(64)};
 }
+// 第1層: 各バイトに鍵由来の数を足し(mod 256)、鍵由来の回数だけビット回転する
+function calc(u,key,dec){
