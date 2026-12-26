@@ -72,3 +72,5 @@ int main(int argc,char **argv){
             int x=in[i],d=-1;
             if(x>='0'&&x<='9') d=x-'0';
             else if((x|32)>='a'&&(x|32)<='f') d=(x|32)-'a'+10;
+            if(d<0||(!hex&&d>1)) die("暗号文に使えない文字があります");
+            v=(v<<step)|d; bits+=step;
