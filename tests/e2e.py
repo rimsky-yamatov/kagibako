@@ -28,3 +28,5 @@ def check(page, exe):
         page.set_input_files("#file", "data.bin")
         with page.expect_download() as d: run("fenc")
         d.value.save_as("enc")
+        cli(exe, "d", "enc", "dec", key)
+        assert open("dec", "rb").read() == data
