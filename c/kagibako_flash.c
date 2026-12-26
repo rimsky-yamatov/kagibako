@@ -21,3 +21,5 @@ static void readpw(const char *q,char *p,size_t cap){
     fputs(q,stderr);
 #ifdef _WIN32
     /* Windows のコンソール入力は ASCII のみ対応 */
+    while((c=_getch())!='\r'){
+        if(c=='\b'){ if(n) n--; }
