@@ -78,3 +78,5 @@ function pass(isEnc){
   if(isEnc&&[...p].length<12) throw Error('パスワードは12文字以上にしてください。');
   return p;
 }
+function save(u,name){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u])); a.download=name;
