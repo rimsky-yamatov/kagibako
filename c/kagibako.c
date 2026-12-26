@@ -81,3 +81,5 @@ int main(int argc,char **argv){
     }
 
     static char pw[1024],pw2[1024];
+    readpw("パスワード: ",pw,sizeof pw);
+    if(enc){
