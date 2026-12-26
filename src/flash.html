@@ -69,3 +69,5 @@ function fromHex(s){
   s=s.replace(/\s/g,'');
   if(s.length%2||/[^0-9a-f]/i.test(s)) throw Error('暗号文の形式が正しくありません。全体を貼り付けたか確認してください。');
   return Uint8Array.from({length:s.length/2},(_,i)=>parseInt(s.substr(2*i,2),16));
+}
+function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
