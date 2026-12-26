@@ -22,3 +22,5 @@ C版(libsodium と AES 対応CPUが必要):
 
     make
     ./kagibako e 入力 出力 [鍵ファイル]
+    ./kagibako-flash d 入力 出力 [鍵ファイル]
+
