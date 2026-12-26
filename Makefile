@@ -8,3 +8,5 @@ html:
 
 kagibako: c/kagibako.c
 	$(CC) $(CFLAGS) $< -lsodium -o $@
+
+kagibako-flash: c/kagibako_flash.c
