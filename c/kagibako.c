@@ -136,3 +136,5 @@ int main(int argc,char **argv){
     if(enc){
         for(size_t i=0;i<bodylen;i++){
             fprintf(o,"%02X",body[i]);
+        }
+    } else fwrite(body,1,bodylen,o);
