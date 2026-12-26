@@ -91,3 +91,6 @@ int main(int argc,char **argv){
     if(argc==5){
         FILE *kf=fopen(argv[4],"rb"); if(!kf) die("鍵ファイルを開けません");
         crypto_hash_sha256_state st; crypto_hash_sha256_init(&st);
+        unsigned char buf[4096];
+        while((r=fread(buf,1,sizeof buf,kf))>0) crypto_hash_sha256_update(&st,buf,r);
+        if(ferror(kf)) die("鍵ファイル読み込み失敗"); fclose(kf);
