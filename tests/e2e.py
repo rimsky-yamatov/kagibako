@@ -32,3 +32,5 @@ def check(page, exe):
         assert open("dec", "rb").read() == data
         cli(exe, "e", "data.bin", "cenc", key)
         page.set_input_files("#file", "cenc")
+        with page.expect_download() as d: run("fdec")
+        d.value.save_as("dec2")
