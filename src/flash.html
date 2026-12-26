@@ -63,3 +63,5 @@ async function open_(buf,pw,kf){
   catch(e){throw Error('復号できません。パスワードか鍵ファイルが違うか、データが壊れています。')}
   const n=p[0]|p[1]<<8;
   return {name:td.decode(p.subarray(2,2+n)),data:p.subarray(2+n)};
+}
+const toHex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
