@@ -45,3 +45,5 @@ __NOBLE__</script>
 <script>
 const $=id=>document.getElementById(id), te=new TextEncoder(), td=new TextDecoder();
 const MAGIC=te.encode('KGB2'), MAX=20*1024*1024;
+async function keys(pw,salt,kf){
+  const p=te.encode(pw.normalize('NFC')), s=new Uint8Array(p.length+33); s.set(p); if(kf)s.set(kf,p.length+1);
