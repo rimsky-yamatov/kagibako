@@ -13,3 +13,5 @@ def cli(exe, mode, src, dst, key):
                    input=(PW + "\n") * (2 if mode == "e" else 1), text=True)
 
 def check(page, exe):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
