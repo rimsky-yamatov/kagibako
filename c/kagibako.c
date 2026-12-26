@@ -23,3 +23,5 @@ static void readpw(const char *q,char *p,size_t cap){
     /* Windows のコンソール入力は ASCII のみ対応 */
     while((c=_getch())!='\r'){
         if(c=='\b'){ if(n) n--; }
+        else if(c>126||c<32) die("Windows版のパスワードは半角英数記号のみです");
+        else if(n+1<cap) p[n++]=(char)c;
