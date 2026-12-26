@@ -14,3 +14,5 @@
 #endif
 #define MAX (500UL*1024*1024)
 
+static void die(const char *m){ fprintf(stderr,"%s\n",m); exit(1); }
+
