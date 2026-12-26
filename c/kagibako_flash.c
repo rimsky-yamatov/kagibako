@@ -84,3 +84,5 @@ int main(int argc,char **argv){
     } else {
         out=malloc(n); if(!out) die("メモリ不足");
         if(crypto_aead_aes256gcm_decrypt(out,&len,NULL,in+32,n-32,head,32,head+20,key))
+            die("復号できません(パスワードか鍵ファイル違い、または破損)");
+        size_t nl=len>=2?(size_t)(out[0]|out[1]<<8):0;
