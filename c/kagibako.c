@@ -126,3 +126,5 @@ int main(int argc,char **argv){
             die("復号できません(パスワードか鍵ファイル違い、または破損)");
         calc(out,(size_t)len,key,1);
         size_t nl=len>=6?(size_t)(out[0]|out[1]<<8):0, dl=0;
+        if(len<6||nl+6>len) die("形式が不正です");
+        for(int i=0;i<4;i++) dl|=(size_t)out[2+nl+i]<<(8*i);
