@@ -25,3 +25,6 @@ def check(page, exe):
     assert page.input_value("#out") == "日本語😀\nabc"
     for key in [[], ["key.bin"]]:
         page.set_input_files("#kf", key)
+        page.set_input_files("#file", "data.bin")
+        with page.expect_download() as d: run("fenc")
+        d.value.save_as("enc")
