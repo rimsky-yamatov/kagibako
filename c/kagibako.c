@@ -115,3 +115,5 @@ int main(int argc,char **argv){
         for(int i=0;i<4;i++) plain[2+nl+i]=(n>>(8*i))&255;
         memcpy(plain+6+nl,in,n);
         calc(plain,total,key,0);
+        crypto_aead_aes256gcm_encrypt(mid,&mlen,plain,total,head,56,NULL,head+20,key+32);
+        memcpy(out,head,56);
